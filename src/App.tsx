@@ -12,6 +12,7 @@ import { Projects } from "@/components/sections/Projects";
 import { Toolkit } from "@/components/sections/Toolkit";
 import { Education } from "@/components/sections/Education";
 import { Contact } from "@/components/sections/Contact";
+import { useHashScrollOnLoad } from "@/hooks/useHashScrollOnLoad";
 
 // Loaded on first open, so the assistant costs nothing until someone asks.
 const AssistantPanel = lazy(() => import("@/components/assistant/AssistantPanel"));
@@ -20,6 +21,7 @@ export default function App() {
   const [assistantOpen, setAssistantOpen] = useState(false);
   const openAssistant = useCallback(() => setAssistantOpen(true), []);
   const closeAssistant = useCallback(() => setAssistantOpen(false), []);
+  useHashScrollOnLoad();
 
   return (
     <>
