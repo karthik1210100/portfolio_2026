@@ -1,24 +1,8 @@
-import { useCallback, useEffect, useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 export type Theme = "light" | "dark";
 
 const STORAGE_KEY = "theme";
-
-function getSystemTheme(): Theme {
-  if (typeof window === "undefined") return "dark";
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-}
-
-function readStoredTheme(): Theme | null {
-  try {
-    const value = localStorage.getItem(STORAGE_KEY);
-    return value === "light" || value === "dark" ? value : null;
-  } catch {
-    return null;
-  }
-}
 
 /** Reflects the current theme by reading the <html> class the boot script set. */
 function getSnapshot(): Theme {
@@ -38,7 +22,7 @@ function subscribe(callback: () => void): () => void {
 /**
  * Theme state derived from the DOM, so it stays in sync with the inline
  * boot script in index.html (which prevents a flash of the wrong theme).
- * When the user hasn't chosen explicitly, we follow the system preference.
+ * The site is dark by default; an explicit choice is stored and wins.
  */
 export function useTheme(): {
   theme: Theme;
@@ -59,18 +43,6 @@ export function useTheme(): {
   const toggleTheme = useCallback(() => {
     setTheme(getSnapshot() === "dark" ? "light" : "dark");
   }, [setTheme]);
-
-  // Follow system changes only while the user hasn't made an explicit choice.
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const handler = () => {
-      if (readStoredTheme() === null) {
-        document.documentElement.classList.toggle("dark", getSystemTheme() === "dark");
-      }
-    };
-    media.addEventListener("change", handler);
-    return () => media.removeEventListener("change", handler);
-  }, []);
 
   return { theme, toggleTheme, setTheme };
 }

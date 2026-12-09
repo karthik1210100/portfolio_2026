@@ -14,6 +14,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
+  { id: "toolkit", label: "AI toolkit" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ] as const;

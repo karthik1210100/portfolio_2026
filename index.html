@@ -4,14 +4,13 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090b" />
 
     <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -31,19 +30,26 @@
     />
     <meta name="twitter:card" content="summary" />
 
-    <!-- Prevent theme flash: resolve stored/system preference before paint -->
+    <!-- Prevent theme flash: dark by default, a stored choice wins. Also mark
+         that JS runs, so the no-JS fallback inside #root stays hidden. -->
     <script>
       (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
         try {
-          var stored = localStorage.getItem("theme");
-          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var dark = stored ? stored === "dark" : prefersDark;
-          document.documentElement.classList.toggle("dark", dark);
+          root.classList.toggle("dark", localStorage.getItem("theme") !== "light");
         } catch (_) {
-          document.documentElement.classList.add("dark");
+          root.classList.add("dark");
         }
       })();
     </script>
+    <style>
+      html.js [data-static-fallback] { display: none; }
+      [data-static-fallback] h1 { font-size: 2rem; font-weight: 800; }
+      [data-static-fallback] h2 { font-size: 1.25rem; font-weight: 700; margin-top: 1.5rem; }
+      [data-static-fallback] ul { list-style: disc; padding-left: 1.25rem; }
+      [data-static-fallback] a { text-decoration: underline; }
+    </style>
   </head>
   <body>
     <div id="root"></div>

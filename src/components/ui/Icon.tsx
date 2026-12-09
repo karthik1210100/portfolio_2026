@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react";
+import type { ComponentType } from "react";
 import {
   Bot,
   FlaskConical,
@@ -12,6 +12,14 @@ import {
   Target,
 } from "lucide-react";
 import type { PrincipleIcon } from "@/types/resume";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+
+interface IconComponentProps {
+  className?: string;
+  size?: number | string;
+  strokeWidth?: number | string;
+  "aria-hidden"?: boolean;
+}
 
 /**
  * Central icon registry. Data files reference icons by string key (keeping
@@ -25,13 +33,14 @@ const REGISTRY = {
   mail: Mail,
   phone: Phone,
   globe: Globe,
+  whatsapp: WhatsAppIcon,
   // principles
   spec: ScrollText,
   test: FlaskConical,
   ai: Bot,
   "blast-radius": Target,
   security: ShieldCheck,
-} as const satisfies Record<string, LucideIcon>;
+} as const satisfies Record<string, ComponentType<IconComponentProps>>;
 
 export type IconName = keyof typeof REGISTRY;
 
@@ -50,7 +59,7 @@ export function Icon({
   strokeWidth = 1.8,
   "aria-hidden": ariaHidden = true,
 }: IconProps) {
-  const Component = REGISTRY[name];
+  const Component = REGISTRY[name] as ComponentType<IconComponentProps>;
   return (
     <Component
       className={className}

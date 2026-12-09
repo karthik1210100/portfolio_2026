@@ -11,7 +11,7 @@ export interface SocialLink {
   readonly label: string;
   readonly href: string;
   /** Icon key resolved by the UI layer (keeps data free of React imports). */
-  readonly icon: "github" | "linkedin" | "mail" | "phone" | "globe";
+  readonly icon: "github" | "linkedin" | "mail" | "phone" | "globe" | "whatsapp";
   /** Short, copy-friendly handle shown next to the icon. */
   readonly handle: string;
 }
@@ -22,6 +22,14 @@ export interface Profile {
   /** One-line value proposition, used in the hero. */
   readonly tagline: string;
   readonly location: string;
+  /** IANA time zone for the live clock, e.g. "Asia/Kolkata". */
+  readonly timezone: string;
+  /** One-line availability status shown in the hero, profile and assistant. */
+  readonly availability: string;
+  /** Canonical public URL of this site, with a trailing slash. */
+  readonly siteUrl: string;
+  /** Optional portrait in /public; the hero shows a monogram when absent. */
+  readonly portraitFileName?: string;
   readonly email: string;
   readonly phone: string;
   /**
@@ -83,6 +91,26 @@ export interface ProjectItem {
   readonly links?: readonly ProjectLink[];
   /** Marks the flagship project for emphasis in the grid. */
   readonly featured?: boolean;
+  /** "product" (default) for client work, "oss" for open-source agent skills. */
+  readonly kind?: "product" | "oss";
+  /** Install command for an open-source skill or plugin. */
+  readonly install?: string;
+  /** Short label shown under the name, e.g. "Marketplace · Rails + React". */
+  readonly category?: string;
+}
+
+/** A tool or practice in the AI-augmented workflow. */
+export interface ToolkitItem {
+  readonly name: string;
+  readonly kind: "plugin" | "mcp" | "workflow" | "guardrail";
+  readonly description: string;
+  readonly href?: string;
+}
+
+/** Content for the local, in-browser portfolio assistant. */
+export interface AssistantContent {
+  /** Questions offered as one-tap chips; each must have an answer. */
+  readonly suggestions: readonly string[];
 }
 
 export interface EducationItem {
@@ -96,6 +124,8 @@ export interface CertificationItem {
   readonly issuer: string;
   readonly year: string;
   readonly note?: string;
+  /** Public URL of the certificate itself; the title links to it when set. */
+  readonly href?: string;
 }
 
 export interface Resume {
@@ -106,4 +136,6 @@ export interface Resume {
   readonly projects: readonly ProjectItem[];
   readonly education: readonly EducationItem[];
   readonly certifications: readonly CertificationItem[];
+  readonly toolkit: readonly ToolkitItem[];
+  readonly assistant: AssistantContent;
 }

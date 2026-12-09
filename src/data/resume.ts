@@ -1,4 +1,7 @@
-import type { Resume } from "@/types/resume";
+import type { Resume } from "../types/resume";
+import { whatsappHref } from "../lib/whatsapp";
+
+const PHONE = "+91 78128 56527";
 
 /**
  * Single source of truth for the portfolio's content.
@@ -15,13 +18,16 @@ export const resume: Resume = {
     tagline:
       "I take ambiguous problems from spec to deploy across a React + TypeScript SPA and a Ruby on Rails API — spec-driven, test-first, and AI-augmented.",
     location: "Coimbatore, Tamil Nadu, India",
+    timezone: "Asia/Kolkata",
+    availability: "Open to product & full-stack roles",
+    siteUrl: "https://karthik1210100.github.io/portfolio_2026/",
     email: "kkarthik1542734@gmail.com",
-    phone: "+91 78128 56527",
+    phone: PHONE,
     resumeFileName: "Karthikeyan-Subramanian-Resume.pdf",
     summary:
-      "Product engineer with ~3 years of full-stack experience shipping production features end-to-end on a live, real-money marketplace. I take ambiguous problems from specification to deployment across a React + TypeScript SPA and a Ruby on Rails API, and I build standalone services in Bun + Hono + TypeScript. I work spec-first (OpenSpec propose → review → apply) and test-first (TDD), use AI coding agents and curated skills to move faster without lowering the bar, and stay security- and blast-radius conscious in a system that funds and releases real money through milestone escrow.",
+      "Product engineer with 3+ years of full-stack experience shipping production features end-to-end on a live, real-money marketplace. I take ambiguous problems from specification to deployment across a React + TypeScript SPA and a Ruby on Rails API, and I build standalone services in Bun + Hono + TypeScript. I work spec-first (OpenSpec propose → review → apply) and test-first (TDD), use AI coding agents and curated skills to move faster without lowering the bar, and stay security- and blast-radius conscious in a system that funds and releases real money through milestone escrow.",
     highlights: [
-      { value: "~3 yrs", label: "Full-stack experience" },
+      { value: "3+ yrs", label: "Full-stack experience" },
       { value: "Real-money", label: "Escrow marketplace" },
       { value: "Spec + TDD", label: "Delivery workflow" },
       { value: "End-to-end", label: "Feature ownership" },
@@ -49,7 +55,13 @@ export const resume: Resume = {
         label: "Phone",
         href: "tel:+917812856527",
         icon: "phone",
-        handle: "+91 78128 56527",
+        handle: PHONE,
+      },
+      {
+        label: "WhatsApp",
+        href: whatsappHref(PHONE, "Hi Karthikeyan, I found your portfolio and would like to talk."),
+        icon: "whatsapp",
+        handle: PHONE,
       },
     ],
   },
@@ -235,6 +247,7 @@ export const resume: Resume = {
     {
       name: "Dezinersknot — Design-Services Marketplace with Milestone Escrow",
       featured: true,
+      category: "Marketplace · Rails + React",
       description:
         "Full-stack marketplace connecting clients and freelance designers through postings, proposals, negotiations, milestone-based contracts funded into escrow, real-time messaging and dispute workflows — plus a standalone influencer microservice.",
       tech: [
@@ -257,12 +270,14 @@ export const resume: Resume = {
     },
     {
       name: "Influencer Platform Microservice",
+      category: "Microservice · Bun + Hono",
       description:
         "Separate Bun + Hono + TypeScript service with its own Postgres schema, reached through nginx, forwarding caller tokens to Rails for auth — built spec-first (OpenSpec) and test-first, with onboarding, portfolio and verification flows.",
       tech: ["Bun", "Hono", "TypeScript", "PostgreSQL", "nginx", "OpenSpec", "Bun test"],
     },
     {
       name: "Senior Living Management System",
+      category: "Care platform · Rails + React",
       description:
         "Contributed to a full-stack senior-living platform with real-time features, database query optimization, error monitoring and digital-signage functionality.",
       tech: ["Ruby on Rails", "React", "PostgreSQL", "WebSockets"],
@@ -270,6 +285,36 @@ export const resume: Resume = {
         { label: "continYoucare.com", href: "https://continyoucare.com" },
         { label: "intelligotek.com", href: "https://intelligotek.com" },
       ],
+    },
+    {
+      name: "ship-loop",
+      kind: "oss",
+      category: "Agent skills · 12 skills",
+      description:
+        "Twelve one-job agent skills that take a web app from idea to production: spec, plan review, test matrix, red-green build, diff review, browser QA, deploy gates, ship, incident RCA, weekly retro and guardrails.",
+      tech: ["Claude Code", "Agent skills", "Bun", "TypeScript"],
+      install: "npx skills add https://github.com/karthik1210100/ship-loop",
+      links: [{ label: "GitHub", href: "https://github.com/karthik1210100/ship-loop" }],
+    },
+    {
+      name: "web-app-engineering",
+      kind: "oss",
+      category: "Agent skill · Bun + React",
+      description:
+        "An agent skill that builds Bun + React web apps like a senior engineer: scenario matrix, OWASP threat model, test-first slices, measured performance, evidence before done.",
+      tech: ["Claude Code plugin", "Bun", "React", "OWASP"],
+      install: "/plugin install web-app-engineering --marketplace karthik1210100/web-app-engineering",
+      links: [{ label: "GitHub", href: "https://github.com/karthik1210100/web-app-engineering" }],
+    },
+    {
+      name: "diagram-conformance-gates",
+      kind: "oss",
+      category: "Agent skill + CI gate",
+      description:
+        "Spec-driven development where the diagrams are the spec: an agent skill and a CI gate that fails when code drifts from Mermaid, C4 or PlantUML diagrams.",
+      tech: ["Claude Code plugin", "Mermaid", "C4", "CI"],
+      install: "/plugin install diagram-conformance-gates --marketplace karthik1210100/diagram-conformance-gates",
+      links: [{ label: "GitHub", href: "https://github.com/karthik1210100/diagram-conformance-gates" }],
     },
   ],
 
@@ -283,9 +328,11 @@ export const resume: Resume = {
 
   certifications: [
     {
-      title: "TypeScript Developer Certification",
-      issuer: "Cispro Institute, Coimbatore",
+      title: "Understanding TypeScript",
+      issuer: "Udemy",
       year: "2026",
+      note: "22.5-hour course by Maximilian Schwarzmüller. Completed on my employer's Udemy account, so the certificate shows the account's name.",
+      href: "https://udemy-certificate.s3.amazonaws.com/pdf/UC-8975733c-f7c5-4c66-86ab-078ad1ea9e7c.pdf",
     },
     {
       title: "Frontend Developer Certification",
@@ -299,4 +346,54 @@ export const resume: Resume = {
       note: "Training included Django, MySQL, and a course-management application project.",
     },
   ],
+
+  toolkit: [
+    {
+      name: "Claude Code + curated skills",
+      kind: "workflow",
+      description:
+        "Agentic coding as the daily driver, steered by reusable skills (spec, plan, test-first build, review, QA) instead of one-off prompts.",
+    },
+    {
+      name: "MCP in the loop",
+      kind: "mcp",
+      description:
+        "Model Context Protocol servers give the agent real tools: a browser (Claude in Chrome) to click through the actual UI, plus docs and artifact servers for specs and reviews.",
+    },
+    {
+      name: "Claude Code plugins",
+      kind: "plugin",
+      description:
+        "Published plugin marketplaces: a whole engineering workflow installs with one /plugin command and versions like code.",
+      href: "https://github.com/karthik1210100",
+    },
+    {
+      name: "Guardrail hooks",
+      kind: "guardrail",
+      description:
+        "A PreToolUse hook keeps production databases read-only and asks a human before deploy pushes, secret edits or wipes.",
+      href: "https://github.com/karthik1210100/ship-loop",
+    },
+    {
+      name: "Blind triage",
+      kind: "workflow",
+      description:
+        "Every bug goes to three independent read-only agents; only the root cause whose evidence holds up gets fixed, starting from a failing test.",
+    },
+    {
+      name: "AI security scanning",
+      kind: "guardrail",
+      description:
+        "Agent-driven security review on every change that touches auth, money or file access, on top of human review.",
+    },
+  ],
+
+  assistant: {
+    suggestions: [
+      "What's your tech stack?",
+      "Are you open to full-time roles?",
+      "What have you built with AI agents?",
+      "How do you work?",
+    ],
+  },
 };

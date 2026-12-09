@@ -1,4 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Lock } from "lucide-react";
 import { resume } from "@/data/resume";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -6,81 +7,114 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Pill } from "@/components/ui/Pill";
 import { cn } from "@/lib/cn";
 
+const work = resume.projects.filter((p) => p.kind !== "oss");
+
+const shortName = (name: string) => name.split(" — ")[0]!;
+const host = (href: string) => href.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
 export function Projects() {
-  const { projects } = resume;
+  const [selected, setSelected] = useState(0);
+  const project = work[selected] ?? work[0]!;
+  const primary = project.links?.[0];
 
   return (
     <Section id="projects">
       <SectionHeading
-        eyebrow="05 · Projects"
-        title="Selected work"
-        description="Production systems I've designed and shipped — escrow payments, real-time messaging and a cleanly bounded microservice."
+        eyebrow="05 · Selected work"
+        title="Production systems, shipped"
+        description="Escrow payments, real-time messaging and a cleanly bounded microservice. Pick one to preview."
       />
 
-      <div className="grid gap-5">
-        {projects.map((project, index) => (
-          <Reveal
-            key={project.name}
-            delay={index * 90}
-            className={cn(
-              "group relative overflow-hidden rounded-2xl border bg-white p-6 transition-all hover:shadow-lg sm:p-7 dark:bg-slate-900/50",
-              project.featured
-                ? "border-brand-200 shadow-sm shadow-brand-500/5 dark:border-brand-500/30"
-                : "border-slate-200 dark:border-slate-800",
-            )}
-          >
-            {project.featured && (
-              <span
-                aria-hidden
-                className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-500 to-accent-400"
-              />
-            )}
+      <div className="grid gap-5 lg:grid-cols-5">
+        <Reveal className="lg:col-span-2">
+          <ol className="flex flex-col gap-2" aria-label="Projects">
+            {work.map((p, i) => (
+              <li key={p.name}>
+                <button
+                  type="button"
+                  aria-pressed={selected === i}
+                  aria-controls="project-preview"
+                  onClick={() => setSelected(i)}
+                  onMouseEnter={() => setSelected(i)}
+                  className={cn(
+                    "group flex w-full items-start gap-4 rounded-2xl border px-4 py-4 text-left transition-all",
+                    selected === i
+                      ? "border-brand-500/40 bg-brand-500/[0.07] shadow-lg shadow-brand-500/5"
+                      : "border-slate-200 hover:border-slate-300 dark:border-white/[0.07] dark:hover:border-white/15",
+                  )}
+                >
+                  <span className={cn("font-mono text-xs", selected === i ? "text-brand-600 dark:text-brand-300" : "text-slate-400")}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center gap-2 font-display text-base font-bold text-slate-900 dark:text-white">
+                      {shortName(p.name)}
+                      {p.featured && (
+                        <span className="rounded-full bg-brand-500/15 px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-300">
+                          Featured
+                        </span>
+                      )}
+                    </span>
+                    {p.category && <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">{p.category}</span>}
+                  </span>
+                  <ArrowUpRight
+                    size={16}
+                    aria-hidden
+                    className={cn("mt-1 shrink-0 transition-transform", selected === i ? "translate-x-0.5 -translate-y-0.5 text-brand-500" : "text-slate-400")}
+                  />
+                </button>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
 
-            <div className="flex items-start justify-between gap-4">
-              <h3 className="text-balance text-lg font-semibold text-slate-900 sm:text-xl dark:text-white">
-                {project.name}
-              </h3>
-              {project.featured && (
-                <Pill variant="solid" className="shrink-0">
-                  Flagship
-                </Pill>
-              )}
+        <Reveal className="lg:col-span-3" delay={100}>
+          <article
+            id="project-preview"
+            aria-live="polite"
+            className="glass relative h-full overflow-hidden rounded-2xl shadow-xl shadow-black/5"
+          >
+            <div className="flex items-center gap-2 border-b border-slate-200/70 px-4 py-3 dark:border-white/[0.06]">
+              <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-white/15" />
+              <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-white/15" />
+              <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-white/15" />
+              <span className="ml-3 flex min-w-0 flex-1 items-center gap-1.5 rounded-md bg-slate-100 px-3 py-1 font-mono text-[11px] text-slate-500 dark:bg-white/[0.05] dark:text-slate-400">
+                <Lock size={11} aria-hidden />
+                <span className="truncate">{primary ? host(primary.href) : "private client build"}</span>
+              </span>
             </div>
 
-            <p className="mt-3 text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              {project.description}
-            </p>
-
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {project.tech.map((tech) => (
-                <li key={tech}>
-                  <Pill>{tech}</Pill>
-                </li>
-              ))}
-            </ul>
-
-            {project.links && project.links.length > 0 && (
-              <div className="mt-5 flex flex-wrap gap-4">
-                {project.links.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 transition-colors hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300"
-                  >
-                    {link.label}
-                    <ArrowUpRight
-                      size={15}
-                      aria-hidden
-                      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    />
-                  </a>
+            <div key={project.name} className="relative animate-fade-up p-6 sm:p-8">
+              <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand-500/10 blur-3xl" />
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-600 dark:text-brand-300">{project.category}</p>
+              <h3 className="mt-2 text-balance font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{project.name}</h3>
+              <p className="mt-4 text-pretty leading-relaxed text-slate-600 dark:text-slate-300">{project.description}</p>
+              <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Tech used">
+                {project.tech.map((t) => (
+                  <li key={t}>
+                    <Pill>{t}</Pill>
+                  </li>
                 ))}
-              </div>
-            )}
-          </Reveal>
-        ))}
+              </ul>
+              {project.links && project.links.length > 0 && (
+                <div className="mt-7 flex flex-wrap gap-2">
+                  {project.links.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5 dark:bg-white dark:text-slate-950"
+                    >
+                      {link.label}
+                      <ArrowUpRight size={14} aria-hidden />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
+        </Reveal>
       </div>
     </Section>
   );

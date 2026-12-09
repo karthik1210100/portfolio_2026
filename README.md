@@ -26,6 +26,25 @@ Personal portfolio for **Karthikeyan Subramanian** — Full-Stack Developer (Rai
 
 ---
 
+## What's on the page
+
+| Feature | How it works |
+| --- | --- |
+| **Interactive profile** | A terminal with command chips (`whoami`, `stack --core`, `principles`, `status`, `contact`) and a typed prompt (`help`). |
+| **Live signal** | Local time in Coimbatore (IST) in the top bar and profile, via `Intl` — independent of the visitor's clock. |
+| **Tech matrix** | Every skill as a tile, filterable by layer. |
+| **Selected work** | A project list with a browser-frame preview of the selected one. |
+| **AI toolkit** | The open-source agent skills (ship-loop, web-app-engineering, diagram-conformance-gates) with copyable install commands, plus the plugin / MCP / guardrail workflow. |
+| **Ask AI** | A portfolio assistant that answers from `src/data/resume.ts` only — local intent matching, no model, no API key, nothing leaves the browser. Lazy-loaded on first open. |
+| **WhatsApp** | Click-to-chat links derived from the public phone number, so phone and WhatsApp can't drift. |
+| **Contact composer** | Name + message prefill a WhatsApp chat or an email. No form backend, nothing is sent from the page. |
+| **vCard** | "Save contact" downloads a `.vcf` built in the browser. |
+| **Command palette** | <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd>: jump to a section, chat on WhatsApp, copy the email, download the résumé, switch theme. |
+| **Floating dock** | Quick navigation plus Résumé, Ask AI and WhatsApp, always one tap away. |
+| **Agent-readable** | `llms.txt`, `resume.json` (JSON Resume), schema.org JSON-LD and a no-JS HTML fallback, all generated at build time by [`plugins/agentReadable.ts`](plugins/agentReadable.ts) from the same data. |
+
+---
+
 ## Why it's built this way
 
 | Goal | How it's achieved |
@@ -33,10 +52,10 @@ Personal portfolio for **Karthikeyan Subramanian** — Full-Stack Developer (Rai
 | **Maintainable** | All content lives in one typed model — [`src/data/resume.ts`](src/data/resume.ts). Editing the CV never means editing a component. |
 | **Reusable** | Small composable UI primitives (`Section`, `SectionHeading`, `Pill`, `Reveal`, `Icon`) are shared across every section. |
 | **Scalable** | Clear separation: `types` → `data` → `hooks` → `components/{ui,layout,sections}`. Adding a section is a data edit plus one component. |
-| **Optimised** | No animation library — a reusable `IntersectionObserver` reveal hook. Tree-shaken icons, code-split vendor chunk, ~77 KB gzip JS. |
+| **Optimised** | No animation library and no new dependencies — CSS keyframes and a reusable `IntersectionObserver` reveal hook. Tree-shaken icons, the assistant code-split and lazy-loaded, ~90 KB gzip JS. |
 | **Accessible** | Semantic landmarks, skip link, visible focus rings, `aria-current` nav, and full `prefers-reduced-motion` support. |
 | **Test-first** | Vitest + Testing Library cover the data contract and key components, so a bad content edit fails CI instead of shipping. |
-| **Themed** | Light/dark with no flash-of-wrong-theme (resolved before paint), tokenised brand colors in one place. |
+| **Themed** | Dark by default with a light theme one click away, no flash-of-wrong-theme (resolved before paint), tokenised brand colors in one place. |
 
 ## Tech stack
 
@@ -75,16 +94,26 @@ src/
 ├── config/navigation.ts      # single source for nav items + section ids
 ├── types/resume.ts           # content contract (interfaces)
 ├── data/resume.ts            # THE content — one source of truth
-├── lib/cn.ts                 # class-name helper
+├── lib/
+│   ├── cn.ts                 # class-name helper
+│   ├── assistant.ts          # local Ask-AI: intent matching over the résumé data
+│   ├── agentFiles.ts         # llms.txt, JSON Resume, JSON-LD, no-JS fallback
+│   ├── whatsapp.ts           # wa.me links from the phone number
+│   ├── clock.ts              # time in the owner's zone
+│   └── vcard.ts              # vCard 3.0 builder
 ├── hooks/
 │   ├── useTheme.ts           # DOM-synced light/dark state
 │   ├── useReveal.ts          # IntersectionObserver scroll-reveal
-│   └── useActiveSection.ts   # active nav highlighting
+│   ├── useActiveSection.ts   # active nav highlighting
+│   ├── useClock.ts           # ticking clock
+│   └── useCopy.ts            # clipboard with "copied" feedback
 └── components/
-    ├── ui/                   # Section, SectionHeading, Pill, Reveal, Icon
-    ├── layout/               # Navbar, Footer, ThemeToggle
+    ├── ui/                   # Section, SectionHeading, Pill, Reveal, Icon, WhatsAppIcon
+    ├── layout/               # Navbar, Footer, ThemeToggle, Dock, CommandPalette
+    ├── assistant/            # AssistantPanel (lazy-loaded)
     └── sections/             # Hero, About, Approach, Skills, Experience,
-                              #   Projects, Education, Contact
+                              #   Projects, Toolkit, Education, Contact
+plugins/agentReadable.ts      # Vite plugin: emits the agent-readable files
 ```
 
 ## Editing content
@@ -104,9 +133,9 @@ generated from the HTML source of record at [`resume/resume.html`](resume/resume
 bun run resume:pdf   # renders resume/resume.html -> public/…Resume.pdf (needs Playwright)
 ```
 
-Edit `resume/resume.html` and re-run the script to refresh the PDF. The link and
-suggested filename live in the content model (`profile.resumeUrl` /
-`profile.resumeFileName`), so the UI stays in sync.
+Edit `resume/resume.html` and re-run the script to refresh the PDF. The file name
+lives in the content model (`profile.resumeFileName`); every download link is
+built from it and `import.meta.env.BASE_URL`, so the UI stays in sync.
 
 ## Deployment
 

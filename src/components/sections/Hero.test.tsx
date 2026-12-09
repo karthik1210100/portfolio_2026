@@ -10,6 +10,13 @@ describe("<Hero />", () => {
     expect(heading).toHaveTextContent(resume.profile.name);
   });
 
+  it("is the #hero section the page and the reference link to", () => {
+    const { container } = render(<Hero />);
+    const section = container.querySelector("section#hero");
+    expect(section).not.toBeNull();
+    expect(section?.querySelector("h1")).not.toBeNull();
+  });
+
   it("renders a stat chip for every highlight", () => {
     render(<Hero />);
     for (const highlight of resume.profile.highlights) {

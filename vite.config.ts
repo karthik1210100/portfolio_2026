@@ -2,6 +2,7 @@ import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
+import { agentReadable } from "./plugins/agentReadable";
 
 // https://vite.dev/config/
 // `base` is driven by VITE_BASE so the same build works both at the domain
@@ -10,7 +11,7 @@ import { fileURLToPath, URL } from "node:url";
 // from import.meta.env.BASE_URL — then resolve correctly.
 export default defineConfig(() => ({
   base: process.env.VITE_BASE ?? "/",
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), agentReadable()],
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),

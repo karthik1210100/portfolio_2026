@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { resume } from "@/data/resume";
+import { whatsappHref } from "@/lib/whatsapp";
 import { NAV_ITEMS } from "@/config/navigation";
 
 /**
@@ -90,5 +91,87 @@ describe("navigation config", () => {
 
   it("gives every nav item a label", () => {
     expect(NAV_ITEMS.every((item) => item.label.length > 0)).toBe(true);
+  });
+});
+
+describe("modern additions to the content model", () => {
+  it("has a WhatsApp social derived from the public phone number", () => {
+    const wa = resume.profile.socials.find((s) => s.icon === "whatsapp");
+    expect(wa).toBeDefined();
+    expect(wa!.href.startsWith(whatsappHref(resume.profile.phone))).toBe(true);
+  });
+
+  it("names a real IANA time zone for the live clock", () => {
+    expect(() => new Intl.DateTimeFormat("en", { timeZone: resume.profile.timezone })).not.toThrow();
+  });
+
+  it("lists the open-source agent skills with a GitHub link and a real install command", () => {
+    const oss = resume.projects.filter((p) => p.kind === "oss");
+    expect(oss.map((p) => p.name)).toEqual(
+      expect.arrayContaining(["ship-loop", "web-app-engineering", "diagram-conformance-gates"]),
+    );
+    for (const p of oss) {
+      expect(p.links?.[0]?.href).toBe(`https://github.com/karthik1210100/${p.name}`);
+      expect(p.install).toMatch(/^(npx skills add|\/plugin install) /);
+    }
+  });
+
+  it("has an AI toolkit and assistant suggestions to show", () => {
+    expect(resume.toolkit.length).toBeGreaterThan(0);
+    expect(resume.toolkit.some((t) => t.kind === "mcp")).toBe(true);
+    expect(resume.assistant.suggestions.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it("publishes the site URL the agent-readable files point at", () => {
+    expect(resume.profile.siteUrl).toMatch(/^https:\/\/.+\/$/);
+  });
+});
+
+describe("years of experience", () => {
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const toMonthIndex = (value: string): number => {
+    if (/present/i.test(value)) {
+      const now = new Date();
+      return now.getFullYear() * 12 + now.getMonth();
+    }
+    const [month, year] = value.split(" ");
+    return Number(year) * 12 + MONTHS.indexOf(month!);
+  };
+
+  it("says 3+ years everywhere it states a figure", () => {
+    const stat = resume.profile.highlights.find((h) => /experience/i.test(h.label));
+    expect(stat?.value).toBe("3+ yrs");
+    expect(resume.profile.summary).toContain("3+ years of full-stack experience");
+    expect(resume.profile.summary).not.toContain("~3");
+  });
+
+  it("backs the 3+ claim with the employment dates", () => {
+    const months = resume.experience.reduce((sum, job) => sum + toMonthIndex(job.end) - toMonthIndex(job.start), 0);
+    expect(months).toBeGreaterThanOrEqual(36);
+  });
+});
+
+describe("certifications", () => {
+  const CERT_URL = "https://udemy-certificate.s3.amazonaws.com/pdf/UC-8975733c-f7c5-4c66-86ab-078ad1ea9e7c.pdf";
+  const typescript = () => resume.certifications.filter((c) => /typescript/i.test(c.title));
+
+  it("lists the Udemy TypeScript course in place of the old entry, linked to its certificate", () => {
+    expect(typescript()).toHaveLength(1);
+    expect(typescript()[0]).toMatchObject({
+      title: "Understanding TypeScript",
+      issuer: "Udemy",
+      year: "2026",
+      href: CERT_URL,
+    });
+  });
+
+  it("explains that the certificate was issued to the employer's Udemy account", () => {
+    expect(typescript()[0]!.note).toMatch(/employer's Udemy account/);
+  });
+
+  it("links certificates over https only", () => {
+    for (const c of resume.certifications) {
+      if (c.href) expect(c.href).toMatch(/^https:\/\//);
+    }
   });
 });

@@ -1,4 +1,4 @@
-import { GraduationCap, BadgeCheck } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, GraduationCap } from "lucide-react";
 import { resume } from "@/data/resume";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -9,7 +9,7 @@ export function Education() {
 
   return (
     <Section id="education" muted>
-      <SectionHeading eyebrow="06 · Education & Certifications" title="Learning & credentials" />
+      <SectionHeading eyebrow="07 · Education & certifications" title="Learning & credentials" />
 
       <div className="grid gap-10 md:grid-cols-2">
         {/* Education */}
@@ -50,7 +50,20 @@ export function Education() {
                 className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/40"
               >
                 <div className="flex items-baseline justify-between gap-3">
-                  <p className="font-semibold text-slate-900 dark:text-white">{item.title}</p>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="group inline-flex items-center gap-1 font-semibold text-slate-900 underline-offset-4 hover:text-brand-600 hover:underline dark:text-white dark:hover:text-brand-300"
+                    >
+                      {item.title}
+                      <ArrowUpRight size={15} aria-hidden className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      <span className="sr-only">(opens the certificate)</span>
+                    </a>
+                  ) : (
+                    <p className="font-semibold text-slate-900 dark:text-white">{item.title}</p>
+                  )}
                   <span className="shrink-0 font-mono text-xs text-slate-400 dark:text-slate-500">
                     {item.year}
                   </span>

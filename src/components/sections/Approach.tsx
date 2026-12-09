@@ -10,7 +10,7 @@ export function Approach() {
   return (
     <Section id="approach" muted>
       <SectionHeading
-        eyebrow="02 · How I Engineer"
+        eyebrow="02 · How I engineer"
         title="Principles that keep quality high while moving fast"
         description="Shipping into a live, real-money system raises the cost of mistakes. These practices are how I move quickly without lowering the bar."
       />
