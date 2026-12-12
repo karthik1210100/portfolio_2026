@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { buildJsonLd, buildJsonResume, buildLlmsTxt, buildStaticFallback } from "@/lib/agentFiles";
 import { resume } from "@/data/resume";
+import { agentReadable } from "../../plugins/agentReadable";
 
 const site = "https://example.com/portfolio/";
 
@@ -54,5 +56,18 @@ describe("agent-readable files", () => {
     expect(html).toContain(`<h1>${resume.profile.name}</h1>`);
     expect(html).toContain("Rails &lt;script&gt;alert(1)&lt;/script&gt; &amp; React");
     expect(html).not.toContain("<script>");
+  });
+
+  it("link previews get an absolute og:image that ships as a 1200x630 PNG", () => {
+    const transform = agentReadable().transformIndexHtml as unknown as (html: string) => {
+      tags: { attrs?: Record<string, string> }[];
+    };
+    const { tags } = transform("");
+    const meta = (property: string) => tags.find((t) => t.attrs?.property === property)?.attrs?.content;
+    expect(meta("og:image")).toBe(`${resume.profile.siteUrl}og-image.png`);
+
+    const png = readFileSync("public/og-image.png");
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+    expect([meta("og:image:width"), meta("og:image:height")]).toEqual(["1200", "630"]);
   });
 });

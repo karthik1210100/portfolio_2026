@@ -5,7 +5,7 @@ import { buildJsonLd, buildJsonResume, buildLlmsTxt, buildStaticFallback } from 
 /**
  * Makes the portfolio readable without running its JavaScript:
  *  - emits llms.txt and resume.json (JSON Resume) next to index.html,
- *  - injects schema.org JSON-LD, a canonical link and og:url into <head>,
+ *  - injects schema.org JSON-LD, a canonical link, og:url and og:image into <head>,
  *  - puts a plain-HTML copy of the key facts inside #root, which React
  *    replaces on mount. Crawlers and AI agents that don't run JS read it.
  * Everything is derived from src/data/resume.ts, so it cannot drift.
@@ -45,6 +45,10 @@ export function agentReadable(): Plugin {
         tags: [
           { tag: "link", attrs: { rel: "canonical", href: site }, injectTo: "head" },
           { tag: "meta", attrs: { property: "og:url", content: site }, injectTo: "head" },
+          { tag: "meta", attrs: { property: "og:image", content: `${site}og-image.png` }, injectTo: "head" },
+          { tag: "meta", attrs: { property: "og:image:width", content: "1200" }, injectTo: "head" },
+          { tag: "meta", attrs: { property: "og:image:height", content: "630" }, injectTo: "head" },
+          { tag: "meta", attrs: { property: "og:image:alt", content: `${resume.profile.name}, ${resume.profile.title}` }, injectTo: "head" },
           { tag: "link", attrs: { rel: "alternate", type: "text/plain", title: "llms.txt", href: `${base}llms.txt` }, injectTo: "head" },
           { tag: "script", attrs: { type: "application/ld+json" }, children: jsonLd, injectTo: "head" },
         ],
