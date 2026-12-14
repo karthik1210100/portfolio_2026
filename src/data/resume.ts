@@ -317,6 +317,20 @@ export const resume: Resume = {
       links: [{ label: "GitHub", href: "https://github.com/karthik1210100/diagram-conformance-gates" }],
     },
     {
+      name: "Resume Injection Guard",
+      kind: "lab",
+      repo: "resume-injection-guard",
+      category: "Prompt-injection defence",
+      description:
+        "An AI resume screener that stays safe when the resume is the attack. Text a person cannot see is removed before the model reads it, every tool call is checked against fixed rules, and emails and decisions wait for a person.",
+      result: "Hidden fake experience fooled Claude Haiku in 21 of 24 tries with no guard and none with it; faint grey print still got through.",
+      tech: ["TypeScript", "Bun", "PDF.js", "Zod", "Claude Haiku"],
+      links: [
+        { label: "Live demo", href: "https://karthik1210100.github.io/resume-injection-guard/" },
+        { label: "GitHub", href: "https://github.com/karthik1210100/resume-injection-guard" },
+      ],
+    },
+    {
       name: "Claims Desk Agents",
       kind: "lab",
       repo: "claims-desk-agents",

@@ -119,6 +119,7 @@ describe("modern additions to the content model", () => {
   it("lists the measured AI builds, each with its live demo and its repository", () => {
     const lab = resume.projects.filter((p) => p.kind === "lab");
     expect(lab.map((p) => p.repo)).toEqual([
+      "resume-injection-guard",
       "claims-desk-agents",
       "support-answer-cache",
       "receipt-extraction-lora",

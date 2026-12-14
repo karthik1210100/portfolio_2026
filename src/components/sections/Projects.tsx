@@ -122,8 +122,8 @@ export function Projects() {
         <Reveal>
           <h3 className="font-display text-xl font-bold tracking-tight text-slate-900 dark:text-white">AI engineering, measured</h3>
           <p className="mt-2 max-w-2xl text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Four personal builds from public AI-engineering briefs, made with coding agents. Each one sets its pass marks
-            before the test, publishes the ones it failed, and has a live demo.
+            Five personal builds from public AI-engineering briefs, made with coding agents. Each one is measured against a
+            simpler alternative, publishes what failed, and has a live demo.
           </p>
         </Reveal>
         <ul className="mt-6 grid gap-4 md:grid-cols-2" aria-label="AI engineering builds">

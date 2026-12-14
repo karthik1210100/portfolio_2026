@@ -205,8 +205,9 @@
 
     <section>
       <h2>AI Engineering Projects (Personal, 2026)</h2>
-      <p class="summary">Four builds from public AI-engineering briefs, made with coding agents. Each sets its pass marks before the test, publishes the ones it failed, and has a live demo linked from its repository.</p>
+      <p class="summary">Five builds from public AI-engineering briefs, made with coding agents. Each is measured against a simpler alternative, publishes what failed, and has a live demo linked from its repository.</p>
       <ul>
+        <li><span style="font-weight:700;"><a href="https://github.com/karthik1210100/resume-injection-guard">Resume Injection Guard</a> (prompt-injection defence):</span> an AI resume screener that removes text a person cannot see before the model reads it, and checks every tool call against fixed rules. Hidden fake experience fooled Claude Haiku in 21 of 24 tries with no guard and none with it. TypeScript, Bun, PDF.js, Zod.</li>
         <li><span style="font-weight:700;"><a href="https://github.com/karthik1210100/claims-desk-agents">Claims Desk Agents</a> (multi-agent orchestration):</span> four agents work an insurance claim inside a hard cost ceiling, with replayable steps and a person approving one exact draft before payment. 90 of 90 claims right, but one prompt got 89 of 90 for less. TypeScript, Bun, PostgreSQL, OpenTelemetry.</li>
         <li><span style="font-weight:700;"><a href="https://github.com/karthik1210100/support-answer-cache">Support Answer Cache</a> (LLM caching):</span> reuses an AI support assistant's answers only when they were made from public text, so no customer gets another's data. On 1,000 real questions the monthly bill fell from $249 to $207; 1.2% of reused answers were wrong, over its 1% mark. TypeScript, Redis.</li>
         <li><span style="font-weight:700;"><a href="https://github.com/karthik1210100/receipt-extraction-lora">Receipt Extraction LoRA</a> (fine-tuning):</span> a 0.8B model tuned with LoRA on a 6 GB GPU, against prompted Claude Haiku and Sonnet on 200 held-out receipts. 84.2% of line items right against Sonnet's 91.9%, so the prompt ships. Python, PyTorch, PEFT.</li>
