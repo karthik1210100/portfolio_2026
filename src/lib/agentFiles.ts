@@ -27,6 +27,7 @@ export function buildLlmsTxt(r: Resume, site: string): string {
     "## Links",
     `- [Portfolio](${site})`,
     `- [Résumé (PDF)](${site}${profile.resumeFileName})`,
+    `- [Full résumé, two pages (PDF)](${site}${profile.resumeFullFileName})`,
     `- [resume.json (JSON Resume)](${site}resume.json)`,
     ...(github(r) ? [`- [GitHub](${github(r)})`] : []),
     ...(linkedin(r) ? [`- [LinkedIn](${linkedin(r)})`] : []),

@@ -133,6 +133,10 @@ generated from the HTML source of record at [`resume/resume.html`](resume/resume
 bun run resume:pdf   # renders resume/resume.html -> public/…Resume.pdf (needs Playwright)
 ```
 
+Beside it, `public/Karthikeyan-Subramanian-Resume-Full.pdf` is the two-page full edition
+(`profile.resumeFullFileName`, linked from the hero and llms.txt), built in the private
+`resume_prepare` repo from `resume-full.json`.
+
 Edit `resume/resume.html` and re-run the script to refresh the PDF. The file name
 lives in the content model (`profile.resumeFileName`); every download link is
 built from it and `import.meta.env.BASE_URL`, so the UI stays in sync.

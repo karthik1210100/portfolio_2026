@@ -121,6 +121,13 @@ export function Hero() {
                 Download résumé
               </a>
               <a
+                href={`${import.meta.env.BASE_URL}${profile.resumeFullFileName}`}
+                download={profile.resumeFullFileName}
+                className="rounded-full px-3 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-300"
+              >
+                Full résumé (2 pages)
+              </a>
+              <a
                 href={`mailto:${profile.email}`}
                 className="rounded-full px-3 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-300"
               >

@@ -38,6 +38,8 @@ export interface Profile {
    * project subpath as well as at the domain root.
    */
   readonly resumeFileName: string;
+  /** The two-page full edition, in /public beside the one-page résumé. */
+  readonly resumeFullFileName: string;
   readonly summary: string;
   /** Short, scannable highlights rendered as hero stat chips. */
   readonly highlights: readonly Highlight[];

@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { resume } from "@/data/resume";
 import { whatsappHref } from "@/lib/whatsapp";
@@ -27,6 +28,14 @@ describe("resume data contract", () => {
     expect(profile.resumeFileName).toMatch(/\.pdf$/);
     // Filename only — no leading slash — so BASE_URL can be prepended cleanly.
     expect(profile.resumeFileName).not.toContain("/");
+  });
+
+  it("ships both résumé PDFs, one page and full, in public/", () => {
+    expect(profile.resumeFullFileName).toMatch(/\.pdf$/);
+    expect(profile.resumeFullFileName).not.toBe(profile.resumeFileName);
+    for (const file of [profile.resumeFileName, profile.resumeFullFileName]) {
+      expect(existsSync(`public/${file}`), file).toBe(true);
+    }
   });
 
   it("has social links that are well-formed and unique", () => {

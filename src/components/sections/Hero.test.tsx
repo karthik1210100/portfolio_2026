@@ -44,4 +44,11 @@ describe("<Hero />", () => {
     expect(link.getAttribute("href")?.endsWith(resume.profile.resumeFileName)).toBe(true);
     expect(link).toHaveAttribute("download", resume.profile.resumeFileName);
   });
+
+  it("also offers the full two-page résumé as a separate download", () => {
+    render(<Hero />);
+    const link = screen.getByRole("link", { name: /full résumé/i });
+    expect(link.getAttribute("href")?.endsWith(resume.profile.resumeFullFileName)).toBe(true);
+    expect(link).toHaveAttribute("download", resume.profile.resumeFullFileName);
+  });
 });

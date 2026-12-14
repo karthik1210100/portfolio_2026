@@ -26,6 +26,12 @@ describe("agent-readable files", () => {
     expect(txt).toContain(`${site}resume.json`);
   });
 
+  it("llms.txt links both résumé PDFs", () => {
+    const txt = buildLlmsTxt(resume, site);
+    expect(txt).toContain(`(${site}${resume.profile.resumeFileName})`);
+    expect(txt).toContain(`(${site}${resume.profile.resumeFullFileName})`);
+  });
+
   it("resume.json follows the JSON Resume shape", () => {
     const json = buildJsonResume(resume, site) as {
       basics: { name: string; email: string; url: string; profiles: { network: string }[] };
