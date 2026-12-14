@@ -316,6 +316,62 @@ export const resume: Resume = {
       install: "/plugin install diagram-conformance-gates --marketplace karthik1210100/diagram-conformance-gates",
       links: [{ label: "GitHub", href: "https://github.com/karthik1210100/diagram-conformance-gates" }],
     },
+    {
+      name: "Claims Desk Agents",
+      kind: "lab",
+      repo: "claims-desk-agents",
+      category: "Multi-agent orchestration",
+      description:
+        "Four agents work a car insurance claim inside a hard cost ceiling. Code takes the decision, every step is stored and replays, and a person approves one exact draft before any payment.",
+      result: "90 of 90 claims right, but one prompt got 89 of 90 for less: the four agents were not worth it.",
+      tech: ["TypeScript", "Bun", "PostgreSQL", "OpenTelemetry", "Claude Haiku"],
+      links: [
+        { label: "Live demo", href: "https://karthik1210100.github.io/claims-desk-agents/" },
+        { label: "GitHub", href: "https://github.com/karthik1210100/claims-desk-agents" },
+      ],
+    },
+    {
+      name: "Support Answer Cache",
+      kind: "lab",
+      repo: "support-answer-cache",
+      category: "LLM caching",
+      description:
+        "A cache for an AI support assistant that reuses an answer only when it was made from public text, so one customer is never sent another customer's data. Tested on 1,000 real questions.",
+      result: "Monthly bill $249 → $207, but 1.2% of reused answers were wrong, over its own 1% mark.",
+      tech: ["TypeScript", "Bun", "Redis", "Embeddings", "Claude Haiku"],
+      links: [
+        { label: "Live demo", href: "https://karthik1210100.github.io/support-answer-cache/" },
+        { label: "GitHub", href: "https://github.com/karthik1210100/support-answer-cache" },
+      ],
+    },
+    {
+      name: "Receipt Extraction LoRA",
+      kind: "lab",
+      repo: "receipt-extraction-lora",
+      category: "Fine-tuning",
+      description:
+        "A 0.8B model tuned with LoRA on a 6 GB laptop GPU to read receipts into strict JSON, against Claude Haiku and Sonnet given only a prompt, on 200 held-out real receipts.",
+      result: "Kept the schema every time, but 84.2% of line items right against Sonnet's 91.9%: the prompt ships.",
+      tech: ["Python", "PyTorch", "PEFT / LoRA", "Qwen3.5", "Claude"],
+      links: [
+        { label: "Live demo", href: "https://karthik1210100.github.io/receipt-extraction-lora/" },
+        { label: "GitHub", href: "https://github.com/karthik1210100/receipt-extraction-lora" },
+      ],
+    },
+    {
+      name: "Field Manual RAG",
+      kind: "lab",
+      repo: "field-manual-rag",
+      category: "Multimodal RAG",
+      description:
+        "Answers a technician's questions from 1,370 manual pages, photos and support calls, and marks the spot on the page it read. Tests reading page images against captioning every picture first.",
+      result: "Captions won on chart questions, 12 to 9, and 3 of 5 pass marks failed.",
+      tech: ["TypeScript", "Bun", "ColModernVBERT", "SigLIP 2", "Whisper", "Claude Haiku"],
+      links: [
+        { label: "Live demo", href: "https://karthik1210100.github.io/field-manual-rag/" },
+        { label: "GitHub", href: "https://github.com/karthik1210100/field-manual-rag" },
+      ],
+    },
   ],
 
   education: [

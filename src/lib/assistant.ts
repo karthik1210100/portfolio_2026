@@ -124,8 +124,13 @@ export function askAssistant(question: string, r: Resume): AssistantReply {
     }
 
     case "projects": {
-      const product = r.projects.filter((p) => p.kind !== "oss").map((p) => `${p.name.split(" — ")[0]}: ${p.description.split(". ")[0]}`);
-      return { topic, text: `Selected work. ${product.join(" · ")}.`, links: [{ label: "Selected work", href: "#projects" }] };
+      const product = r.projects.filter((p) => (p.kind ?? "product") === "product").map((p) => `${p.name.split(" — ")[0]}: ${p.description.split(". ")[0]}`);
+      const lab = r.projects.filter((p) => p.kind === "lab").map((p) => p.name);
+      return {
+        topic,
+        text: `Selected work. ${product.join(" · ")}.${lab.length ? ` Also ${lab.length} measured AI builds, each with a live demo: ${lab.join(", ")}.` : ""}`,
+        links: [{ label: "Selected work", href: "#projects" }],
+      };
     }
 
     case "ai": {

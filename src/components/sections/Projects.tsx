@@ -7,7 +7,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Pill } from "@/components/ui/Pill";
 import { cn } from "@/lib/cn";
 
-const work = resume.projects.filter((p) => p.kind !== "oss");
+const work = resume.projects.filter((p) => (p.kind ?? "product") === "product");
+const lab = resume.projects.filter((p) => p.kind === "lab");
 
 const shortName = (name: string) => name.split(" — ")[0]!;
 const host = (href: string) => href.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -115,6 +116,51 @@ export function Projects() {
             </div>
           </article>
         </Reveal>
+      </div>
+
+      <div className="mt-16">
+        <Reveal>
+          <h3 className="font-display text-xl font-bold tracking-tight text-slate-900 dark:text-white">AI engineering, measured</h3>
+          <p className="mt-2 max-w-2xl text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            Four personal builds from public AI-engineering briefs, made with coding agents. Each one sets its pass marks
+            before the test, publishes the ones it failed, and has a live demo.
+          </p>
+        </Reveal>
+        <ul className="mt-6 grid gap-4 md:grid-cols-2" aria-label="AI engineering builds">
+          {lab.map((p, i) => (
+            <Reveal as="li" key={p.name} delay={i * 90} className="glass flex flex-col rounded-2xl p-6">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-600 dark:text-brand-300">{p.category}</p>
+              <h4 className="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white">{p.name}</h4>
+              <p className="mt-3 text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-400">{p.description}</p>
+              <p className="mt-3 flex-1 text-pretty text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+                <span className="font-semibold">Result: </span>
+                {p.result}
+              </p>
+              <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`Tech used in ${p.name}`}>
+                {p.tech.map((t) => (
+                  <li key={t}>
+                    <Pill>{t}</Pill>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {p.links?.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label={`${p.name}: ${link.label}`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-brand-400 hover:text-brand-600 dark:border-white/10 dark:text-slate-200 dark:hover:text-brand-300"
+                  >
+                    {link.label}
+                    <ArrowUpRight size={13} aria-hidden />
+                  </a>
+                ))}
+              </div>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </Section>
   );

@@ -116,6 +116,23 @@ describe("modern additions to the content model", () => {
     }
   });
 
+  it("lists the measured AI builds, each with its live demo and its repository", () => {
+    const lab = resume.projects.filter((p) => p.kind === "lab");
+    expect(lab.map((p) => p.repo)).toEqual([
+      "claims-desk-agents",
+      "support-answer-cache",
+      "receipt-extraction-lora",
+      "field-manual-rag",
+    ]);
+    for (const p of lab) {
+      expect(p.links?.map((l) => l.href)).toEqual([
+        `https://karthik1210100.github.io/${p.repo}/`,
+        `https://github.com/karthik1210100/${p.repo}`,
+      ]);
+      expect(p.result).toBeTruthy();
+    }
+  });
+
   it("has an AI toolkit and assistant suggestions to show", () => {
     expect(resume.toolkit.length).toBeGreaterThan(0);
     expect(resume.toolkit.some((t) => t.kind === "mcp")).toBe(true);

@@ -91,8 +91,12 @@ export interface ProjectItem {
   readonly links?: readonly ProjectLink[];
   /** Marks the flagship project for emphasis in the grid. */
   readonly featured?: boolean;
-  /** "product" (default) for client work, "oss" for open-source agent skills. */
-  readonly kind?: "product" | "oss";
+  /** "product" (default) for client work, "oss" for open-source agent skills, "lab" for measured personal AI builds. */
+  readonly kind?: "product" | "oss" | "lab";
+  /** Repository name under the GitHub account, for a "lab" build. */
+  readonly repo?: string;
+  /** What the measurement found, in one line, for a "lab" build. */
+  readonly result?: string;
   /** Install command for an open-source skill or plugin. */
   readonly install?: string;
   /** Short label shown under the name, e.g. "Marketplace · Rails + React". */
