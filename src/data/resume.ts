@@ -266,7 +266,7 @@ export const resume: Resume = {
         "Jenkins",
         "Cashfree",
       ],
-      links: [{ label: "live.dezinersknot.com", href: "https://live.dezinersknot.com/" }],
+      links: [{ label: "dk.life", href: "https://dk.life/" }],
     },
     {
       name: "Influencer Platform Microservice",
