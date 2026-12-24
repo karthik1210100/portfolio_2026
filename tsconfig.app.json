@@ -24,7 +24,6 @@
     "noUncheckedSideEffectImports": true,
 
     /* Path aliases keep imports clean as the app scales */
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     },
