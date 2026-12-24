@@ -2,9 +2,7 @@ import type { ComponentType } from "react";
 import {
   Bot,
   FlaskConical,
-  Github,
   Globe,
-  Linkedin,
   Mail,
   Phone,
   ScrollText,
@@ -12,6 +10,7 @@ import {
   Target,
 } from "lucide-react";
 import type { PrincipleIcon } from "@/types/resume";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 interface IconComponentProps {
@@ -28,8 +27,8 @@ interface IconComponentProps {
  */
 const REGISTRY = {
   // socials
-  github: Github,
-  linkedin: Linkedin,
+  github: GithubIcon,
+  linkedin: LinkedinIcon,
   mail: Mail,
   phone: Phone,
   globe: Globe,
