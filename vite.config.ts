@@ -20,11 +20,10 @@ export default defineConfig(() => ({
   build: {
     target: "es2022",
     cssMinify: "lightningcss" as const,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          vendor: ["react", "react-dom"],
-        },
+        manualChunks: (id) =>
+          /node_modules\/(react|react-dom|scheduler)\//.test(id) ? "vendor" : null,
       },
     },
   },

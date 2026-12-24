@@ -61,7 +61,7 @@ Personal portfolio for **Karthikeyan Subramanian** — Full-Stack Developer (Rai
 
 - **Runtime / package manager:** [Bun](https://bun.sh) 1.x
 - **Framework:** React 19 + TypeScript 5 (strict)
-- **Build:** Vite 6
+- **Build:** Vite 8
 - **Styling:** Tailwind CSS v4 (CSS-first `@theme` tokens, class-based dark mode)
 - **Icons:** lucide-react
 - **Testing:** Vitest + @testing-library/react + jsdom
