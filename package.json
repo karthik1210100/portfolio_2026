@@ -14,9 +14,12 @@
     "resume:pdf": "node scripts/generate-resume-pdf.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -26,6 +29,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^6.4.0",
     "jsdom": "^31.3.0",
     "tailwindcss": "^4.3.5",

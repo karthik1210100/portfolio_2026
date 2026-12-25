@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useState } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Dock } from "@/components/layout/Dock";
+import { ReturnTop } from "@/components/layout/ReturnTop";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
@@ -9,7 +9,6 @@ import { Approach } from "@/components/sections/Approach";
 import { Skills } from "@/components/sections/Skills";
 import { Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
-import { Toolkit } from "@/components/sections/Toolkit";
 import { Education } from "@/components/sections/Education";
 import { Contact } from "@/components/sections/Contact";
 import { useHashScrollOnLoad } from "@/hooks/useHashScrollOnLoad";
@@ -32,22 +31,23 @@ export default function App() {
         Skip to content
       </a>
 
-      <Navbar />
+      <Navbar onAskAI={openAssistant} />
 
       <main id="main" tabIndex={-1} className="focus:outline-none">
         <Hero />
+        <hr className="wrap rule" />
+        <Projects />
+        <Experience />
+        <Skills />
+        <hr className="wrap rule" />
         <About />
         <Approach />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Toolkit />
         <Education />
-        <Contact />
+        <Contact onAskAI={openAssistant} />
       </main>
 
       <Footer />
-      <Dock onAskAI={openAssistant} />
+      <ReturnTop />
       <CommandPalette onAskAI={openAssistant} />
 
       {assistantOpen && (

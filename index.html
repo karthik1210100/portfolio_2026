@@ -4,15 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#09090b" />
-
-    <!-- Typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="theme-color" content="#f8f1e8" />
 
     <title>Karthikeyan Subramanian — Product / Full-Stack Engineer</title>
     <meta
@@ -30,16 +22,16 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Prevent theme flash: dark by default, a stored choice wins. Also mark
+    <!-- Prevent theme flash: light by default, a stored choice wins. Also mark
          that JS runs, so the no-JS fallback inside #root stays hidden. -->
     <script>
       (function () {
         var root = document.documentElement;
         root.classList.add("js");
         try {
-          root.classList.toggle("dark", localStorage.getItem("theme") !== "light");
+          root.classList.toggle("dark", localStorage.getItem("theme") === "dark");
         } catch (_) {
-          root.classList.add("dark");
+          /* storage unavailable: stay light */
         }
       })();
     </script>
@@ -49,9 +41,25 @@
       [data-static-fallback] h2 { font-size: 1.25rem; font-weight: 700; margin-top: 1.5rem; }
       [data-static-fallback] ul { list-style: disc; padding-left: 1.25rem; }
       [data-static-fallback] a { text-decoration: underline; }
+
+      /* Opening: the name is written, a brush stroke lands, the page appears.
+         Pure CSS, never blocks input, and skipped for reduced motion. */
+      .opening { display: none; }
+      @media (prefers-reduced-motion: no-preference) {
+        .opening { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #f8f1e8; color: #292035; pointer-events: none; animation: opening-out 2.5s both; }
+        .dark .opening { background: #201927; color: #fff2df; }
+        .opening p { position: relative; isolation: isolate; margin: 0; font: 400 clamp(1.5rem, 6vw, 5rem)/1.1 "Fraunces Variable", Georgia, serif; letter-spacing: -.05em; white-space: nowrap; }
+        .opening span { display: inline-block; animation: opening-letter .2s ease-out calc(var(--i) * 50ms) both; }
+        .opening p::before { content: ""; position: absolute; inset: 58% -2% 0; z-index: -1; rotate: -2deg; background: linear-gradient(175deg, #f0b79c, #ffc6a6 55%, #f5c4b7); clip-path: polygon(0 38%, 14% 18%, 35% 24%, 66% 6%, 100% 12%, 97% 34%, 100% 52%, 96% 70%, 70% 90%, 41% 82%, 3% 100%, 5% 74%); animation: opening-brush .38s cubic-bezier(.25, .75, .4, 1) 1.3s both; }
+        .dark .opening p::before { background: #7d3b59; }
+        @keyframes opening-letter { from { opacity: 0; translate: 0 .25em; } }
+        @keyframes opening-brush { from { scale: 0 1; transform-origin: 0; } to { transform-origin: 0; } }
+        @keyframes opening-out { 0%, 76% { opacity: 1; visibility: visible; } 99% { opacity: 0; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+      }
     </style>
   </head>
   <body>
+    <div class="opening" aria-hidden="true"><p><span style="--i:0">K</span><span style="--i:1">a</span><span style="--i:2">r</span><span style="--i:3">t</span><span style="--i:4">h</span><span style="--i:5">i</span><span style="--i:6">k</span><span style="--i:7">e</span><span style="--i:8">y</span><span style="--i:9">a</span><span style="--i:10">n</span>&nbsp;<span style="--i:12">S</span><span style="--i:13">u</span><span style="--i:14">b</span><span style="--i:15">r</span><span style="--i:16">a</span><span style="--i:17">m</span><span style="--i:18">a</span><span style="--i:19">n</span><span style="--i:20">i</span><span style="--i:21">a</span><span style="--i:22">n</span></p></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

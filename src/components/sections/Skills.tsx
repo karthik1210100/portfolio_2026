@@ -1,83 +1,126 @@
-import { useMemo, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { flushSync } from "react-dom";
+import {
+  Blocks, Cloud, Code, CreditCard, Database, Gauge, LayoutTemplate, ScrollText, Server, ShieldCheck, Undo2, Wrench, type LucideIcon,
+} from "lucide-react";
 import { resume } from "@/data/resume";
-import { Section } from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { skillEvidence } from "@/lib/evidence";
+import type { SkillGroup } from "@/types/resume";
 import { Reveal } from "@/components/ui/Reveal";
-import { cn } from "@/lib/cn";
+import { Toolkit } from "@/components/skills/Toolkit";
+import { WavingRobot } from "@/components/skills/WavingRobot";
+import { skillArt } from "@/components/skills/logos";
 
-const ALL = "All";
+const GROUP_ICONS: Record<string, LucideIcon> = {
+  Languages: Code,
+  Backend: Server,
+  Frontend: LayoutTemplate,
+  "Databases & Background Jobs": Database,
+  "Testing & Quality": Gauge,
+  "Engineering Practice": ScrollText,
+  "Auth & Security": ShieldCheck,
+  "Cloud, Infra & CI/CD": Cloud,
+  "Payments & Monitoring": CreditCard,
+  Tooling: Wrench,
+};
 
-function monogram(item: string): string {
-  const words = item.replace(/[^\p{L}\p{N}\s]/gu, " ").trim().split(/\s+/);
-  const letters = words.length > 1 ? words[0]![0]! + words[1]![0]! : item.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 2);
-  return letters.toUpperCase();
+/** A full-height polygon whose left edge is a wave drifting from `top` to `bottom` percent. */
+function wave(top: number, bottom: number): string {
+  const steps = 48;
+  const edge = Array.from({ length: steps + 1 }, (_, i) => {
+    const t = i / steps;
+    return `${(top + (bottom - top) * t + 7 * Math.sin(t * Math.PI * 3)).toFixed(2)}% ${(t * 100).toFixed(2)}%`;
+  });
+  return `polygon(100% 0, ${edge.join(", ")}, 100% 100%)`;
+}
+const WAVES = { "--wave-shut": wave(108, 138), "--wave-open": wave(-34, -8) } as CSSProperties;
+
+function Group({ group }: { group: SkillGroup }) {
+  const [picked, setPicked] = useState<string | null>(null);
+  const Glyph = GROUP_ICONS[group.category] ?? Blocks;
+  const evidence = picked ? skillEvidence(picked, resume) : [];
+  return (
+    <Reveal className="skill-group">
+      <h3>
+        <Glyph aria-hidden /> {group.category}
+      </h3>
+      <ul className="skill-tiles">
+        {group.items.map((skill) => {
+          const art = skillArt(skill);
+          return (
+            <li key={skill} className="max-w-full">
+              <button type="button" className="skill inkfill" aria-pressed={picked === skill} onClick={() => setPicked(picked === skill ? null : skill)}>
+                <span className="skill-icon" style={{ "--hue": art.hue } as CSSProperties} aria-hidden>
+                  {art.src ? <img src={art.src} alt="" width={31} height={31} data-dark-logo={art.mono || undefined} /> : <art.Glyph />}
+                </span>
+                <span className="skill-label">{skill}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <div role="status">
+        {picked && (
+          <p className="evidence">
+            <strong>{picked}</strong> · {evidence.length > 0 ? evidence.join(", ") : `Part of my ${group.category.toLowerCase()} toolbox`}
+          </p>
+        )}
+      </div>
+    </Reveal>
+  );
 }
 
-export function Skills() {
-  const { skills } = resume;
-  const [filter, setFilter] = useState(ALL);
+const wantsToolkit = () => window.location.hash === "#toolkit";
 
-  const tiles = useMemo(() => {
-    const groups = filter === ALL ? skills : skills.filter((g) => g.category === filter);
-    const seen = new Set<string>();
-    return groups.flatMap((g) =>
-      g.items.filter((item) => !seen.has(item) && seen.add(item)).map((item) => ({ item, category: g.category })),
-    );
-  }, [filter, skills]);
+/** Skills on the front, the AI toolkit on the back; a wave wipes between them. */
+export function Skills() {
+  const [open, setOpen] = useState(wantsToolkit);
+  const layout = useRef<HTMLDivElement>(null);
+
+  // Links to #toolkit, from anywhere on the page or another site, open the back.
+  useEffect(() => {
+    const onHash = () => wantsToolkit() && setOpen(true);
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  const flip = () => {
+    const node = layout.current;
+    const before = node?.getBoundingClientRect().height ?? 0;
+    flushSync(() => setOpen(!open));
+    // Leaving the toolkit clears its hash, so the same link works again.
+    if (open && wantsToolkit()) window.history.replaceState(null, "", "#skills");
+    if (!node?.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const after = node.getBoundingClientRect().height;
+    node.animate([{ height: `${before}px` }, { height: `${after}px` }], { duration: 750, easing: "cubic-bezier(.45, 0, .2, 1)" });
+  };
 
   return (
-    <Section id="skills">
-      <SectionHeading
-        eyebrow="03 · Tech matrix"
-        title="The stack, end to end"
-        description="From language and framework down to payments, infra and security. Filter by layer."
-      />
-
-      <Reveal>
-        <div role="group" aria-label="Filter skills by layer" className="scrollbar-none -mx-5 mb-6 flex gap-1.5 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
-          {[ALL, ...skills.map((g) => g.category)].map((category) => (
-            <button
-              key={category}
-              type="button"
-              aria-pressed={filter === category}
-              onClick={() => setFilter(category)}
-              className={cn(
-                "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
-                filter === category
-                  ? "border-transparent bg-slate-900 text-white dark:bg-white dark:text-slate-950"
-                  : "border-slate-200 text-slate-600 hover:border-brand-400/60 hover:text-slate-900 dark:border-white/10 dark:text-slate-400 dark:hover:text-white",
-              )}
-            >
-              {category}
-            </button>
-          ))}
+    <section id="skills" className="skills" data-open={open} style={WAVES} aria-label="Skills and AI toolkit">
+      <div ref={layout} className="relative">
+        <div className="skills-face" inert={open}>
+          <div className="wrap">
+            <h2 className="headline">
+              Skills<span>.</span>
+            </h2>
+            <div className="skill-groups">
+              {resume.skills.map((group) => (
+                <Group key={group.category} group={group} />
+              ))}
+            </div>
+          </div>
         </div>
-
-        <ul aria-live="polite" className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
-          {tiles.map(({ item, category }, i) => (
-            <li
-              key={`${filter}-${item}`}
-              style={{ animationDelay: `${Math.min(i, 20) * 18}ms` }}
-              className="glass group flex animate-fade-up items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:border-brand-400/50"
-            >
-              <span
-                aria-hidden
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-brand-500/20 to-accent-400/10 font-mono text-[10px] font-bold text-brand-700 transition-colors group-hover:from-brand-500/35 dark:text-brand-300"
-              >
-                {monogram(item)}
-              </span>
-              <span className="min-w-0">
-                <span className="block truncate text-[13px] font-medium text-slate-800 dark:text-slate-100" title={item}>
-                  {item}
-                </span>
-                {filter === ALL && (
-                  <span aria-hidden className="block truncate text-[10px] text-slate-400 dark:text-slate-500">{category}</span>
-                )}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </Reveal>
-    </Section>
+        <div id="toolkit" className="skills-face toolkit" inert={!open}>
+          <Toolkit />
+        </div>
+      </div>
+      <div className="wave-switch-row">
+        <div className="wrap relative">
+          <button type="button" className="wave-switch" aria-expanded={open} aria-controls="toolkit" aria-label={open ? "Back to skills" : "Show the AI toolkit"} onClick={flip}>
+            {open ? <Undo2 size={20} aria-hidden /> : <WavingRobot />}
+          </button>
+        </div>
+      </div>
+    </section>
   );
 }

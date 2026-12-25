@@ -2,7 +2,7 @@
 
 # Karthikeyan Subramanian — Developer Portfolio
 
-**A fast, accessible, test-backed single-page portfolio — React 19 + TypeScript + Vite + Tailwind v4, ~77 KB gzip.**
+**A fast, accessible, test-backed single-page portfolio — React 19 + TypeScript + Vite + Tailwind v4.**
 
 <br />
 
@@ -30,17 +30,17 @@ Personal portfolio for **Karthikeyan Subramanian** — Full-Stack Developer (Rai
 
 | Feature | How it works |
 | --- | --- |
-| **Interactive profile** | A terminal with command chips (`whoami`, `stack --core`, `principles`, `status`, `contact`) and a typed prompt (`help`). |
-| **Live signal** | Local time in Coimbatore (IST) in the top bar and profile, via `Intl` — independent of the visitor's clock. |
-| **Tech matrix** | Every skill as a tile, filterable by layer. |
-| **Selected work** | A project list with a browser-frame preview of the selected one. |
-| **AI toolkit** | The open-source agent skills (ship-loop, web-app-engineering, diagram-conformance-gates) with copyable install commands, plus the plugin / MCP / guardrail workflow. |
+| **3D desk** | A three.js workstation that types its own code, follows the pointer and lights its lamp with the theme. Loaded on demand above 760px; phones, data-saver and no-WebGL visitors get a still image of the same scene. |
+| **Featured work** | Products, AI builds and agent skills behind three filters. The flagship is an explorable map; every project opens a case study in a native dialog. |
+| **Experience** | Roles slide over each other on scroll. The current role has a turning dial of what the job covers; hover, focus or tap a segment to read it. |
+| **Skills** | Every skill with its logo. Pick one to see which projects and jobs name it, worked out from the résumé data. |
+| **AI toolkit** | The back of the Skills section, behind a wave: the plugin / MCP / guardrail workflow. `#toolkit` links open it directly. |
+| **About** | A terminal with command chips (`whoami`, `stack --core`, `principles`, `status`, `contact`) and a typed prompt (`help`), plus the local time in Coimbatore. |
 | **Ask AI** | A portfolio assistant that answers from `src/data/resume.ts` only — local intent matching, no model, no API key, nothing leaves the browser. Lazy-loaded on first open. |
 | **WhatsApp** | Click-to-chat links derived from the public phone number, so phone and WhatsApp can't drift. |
 | **Contact composer** | Name + message prefill a WhatsApp chat or an email. No form backend, nothing is sent from the page. |
 | **vCard** | "Save contact" downloads a `.vcf` built in the browser. |
 | **Command palette** | <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd>: jump to a section, chat on WhatsApp, copy the email, download the résumé, switch theme. |
-| **Floating dock** | Quick navigation plus Résumé, Ask AI and WhatsApp, always one tap away. |
 | **Agent-readable** | `llms.txt`, `resume.json` (JSON Resume), schema.org JSON-LD and a no-JS HTML fallback, all generated at build time by [`plugins/agentReadable.ts`](plugins/agentReadable.ts) from the same data. |
 
 ---
@@ -50,20 +50,22 @@ Personal portfolio for **Karthikeyan Subramanian** — Full-Stack Developer (Rai
 | Goal | How it's achieved |
 | --- | --- |
 | **Maintainable** | All content lives in one typed model — [`src/data/resume.ts`](src/data/resume.ts). Editing the CV never means editing a component. |
-| **Reusable** | Small composable UI primitives (`Section`, `SectionHeading`, `Pill`, `Reveal`, `Icon`) are shared across every section. |
+| **Reusable** | Small composable UI primitives (`ActionPill`, `Socials`, `CopyCommand`, `Reveal`, `Icon`) are shared across every section. |
 | **Scalable** | Clear separation: `types` → `data` → `hooks` → `components/{ui,layout,sections}`. Adding a section is a data edit plus one component. |
-| **Optimised** | No animation library and no new dependencies — CSS keyframes and a reusable `IntersectionObserver` reveal hook. Tree-shaken icons, the assistant code-split and lazy-loaded, ~90 KB gzip JS. |
+| **Optimised** | Motion is CSS and small hooks, with no animation library. three.js and the assistant are separate chunks, loaded only when needed. Fonts are self-hosted. |
 | **Accessible** | Semantic landmarks, skip link, visible focus rings, `aria-current` nav, and full `prefers-reduced-motion` support. |
 | **Test-first** | Vitest + Testing Library cover the data contract and key components, so a bad content edit fails CI instead of shipping. |
-| **Themed** | Dark by default with a light theme one click away, no flash-of-wrong-theme (resolved before paint), tokenised brand colors in one place. |
+| **Themed** | Warm light theme by default with a night theme one click away (or on the desk lamp), no flash-of-wrong-theme, colours tokenised in `src/styles/site.css`. |
 
 ## Tech stack
 
 - **Runtime / package manager:** [Bun](https://bun.sh) 1.x
-- **Framework:** React 19 + TypeScript 5 (strict)
+- **Framework:** React 19 + TypeScript 7 (strict)
 - **Build:** Vite 8
 - **Styling:** Tailwind CSS v4 (CSS-first `@theme` tokens, class-based dark mode)
-- **Icons:** lucide-react
+- **3D:** three.js (hero only, lazy-loaded)
+- **Fonts:** DM Sans and Fraunces, self-hosted via Fontsource
+- **Icons:** lucide-react, and technology logos from [devicon](https://github.com/devicons/devicon) (MIT)
 - **Testing:** Vitest + @testing-library/react + jsdom
 
 ## Getting started
@@ -90,7 +92,9 @@ bun run test:watch # run tests in watch mode
 src/
 ├── main.tsx                  # app entry
 ├── App.tsx                   # page composition (section order)
-├── index.css                 # Tailwind + design tokens + reveal keyframes
+├── index.css                 # Tailwind, fonts + base palette
+├── styles/site.css           # page styles + light/night colour tokens
+├── assets/                   # desk still, project screenshots, skill logos
 ├── config/navigation.ts      # single source for nav items + section ids
 ├── types/resume.ts           # content contract (interfaces)
 ├── data/resume.ts            # THE content — one source of truth
@@ -98,6 +102,7 @@ src/
 │   ├── cn.ts                 # class-name helper
 │   ├── assistant.ts          # local Ask-AI: intent matching over the résumé data
 │   ├── agentFiles.ts         # llms.txt, JSON Resume, JSON-LD, no-JS fallback
+│   ├── evidence.ts           # which projects and jobs name a skill
 │   ├── whatsapp.ts           # wa.me links from the phone number
 │   ├── clock.ts              # time in the owner's zone
 │   └── vcard.ts              # vCard 3.0 builder
@@ -105,6 +110,91 @@ src/
 │   ├── useTheme.ts           # DOM-synced light/dark state
 │   ├── useReveal.ts          # IntersectionObserver scroll-reveal
 │   ├── useActiveSection.ts   # active nav highlighting
+│   ├── useScrollProgress.ts  # progress line + return-to-top ring
+│   ├── usePauseOffscreen.ts  # pauses animation when out of view
+│   ├── useClock.ts           # ticking clock
+│   └── useCopy.ts            # clipboard with "copied" feedback
+└── components/
+    ├── ui/                   # ActionPill, Socials, CopyCommand, Reveal, Icon, WhatsAppIcon
+    ├── layout/               # Navbar, Footer, ReturnTop, CommandPalette
+    ├── assistant/            # AssistantPanel (lazy-loaded)
+    ├── hero/                 # Studio + the three.js scene (lazy-loaded)
+    ├── work/                 # ProjectCard, EcosystemMap, CaseStudy
+    ├── experience/           # WorkflowRing (the dial), LaptopArt
+    ├── skills/               # Toolkit, WavingRobot, logos
+    └── sections/             # Hero, Projects, Experience, Skills, About,
+                              #   Approach, Education, Contact
+plugins/agentReadable.ts`](plugins/agentReadable.ts) from the same data. |
+
+---
+
+## Why it's built this way
+
+| Goal | How it's achieved |
+| --- | --- |
+| **Maintainable** | All content lives in one typed model — [`src/data/resume.ts`](src/data/resume.ts). Editing the CV never means editing a component. |
+| **Reusable** | Small composable UI primitives (`ActionPill`, `Socials`, `CopyCommand`, `Reveal`, `Icon`) are shared across every section. |
+| **Scalable** | Clear separation: `types` → `data` → `hooks` → `components/{ui,layout,sections}`. Adding a section is a data edit plus one component. |
+| **Optimised** | Motion is CSS and small hooks, with no animation library. three.js and the assistant are separate chunks, loaded only when needed. Fonts are self-hosted. |
+| **Accessible** | Semantic landmarks, skip link, visible focus rings, `aria-current` nav, and full `prefers-reduced-motion` support. |
+| **Test-first** | Vitest + Testing Library cover the data contract and key components, so a bad content edit fails CI instead of shipping. |
+| **Themed** | Warm light theme by default with a night theme one click away (or on the desk lamp), no flash-of-wrong-theme, colours tokenised in `src/styles/site.css`. |
+
+## Tech stack
+
+- **Runtime / package manager:** [Bun](https://bun.sh) 1.x
+- **Framework:** React 19 + TypeScript 7 (strict)
+- **Build:** Vite 8
+- **Styling:** Tailwind CSS v4 (CSS-first `@theme` tokens, class-based dark mode)
+- **3D:** three.js (hero only, lazy-loaded)
+- **Fonts:** DM Sans and Fraunces, self-hosted via Fontsource
+- **Icons:** lucide-react, and technology logos from [devicon](https://github.com/devicons/devicon) (MIT)
+- **Testing:** Vitest + @testing-library/react + jsdom
+
+## Getting started
+
+```bash
+bun install      # install dependencies
+bun run dev      # start the dev server (http://localhost:5173)
+```
+
+## Scripts
+
+```bash
+bun run dev        # Vite dev server with HMR
+bun run build      # type-check (tsc -b) + production build to dist/
+bun run preview    # serve the production build locally
+bun run lint       # type-check only (tsc -b --noEmit)
+bun run test       # run the Vitest suite once
+bun run test:watch # run tests in watch mode
+```
+
+## Project structure
+
+```
+src/
+├── main.tsx                  # app entry
+├── App.tsx                   # page composition (section order)
+├── index.css                 # Tailwind, fonts + base palette
+├── styles/site.css           # page styles + light/night colour tokens
+├── assets/                   # desk still, project screenshots, skill logos
+├── config/navigation.ts      # single source for nav items + section ids
+├── types/resume.ts           # content contract (interfaces)
+├── data/resume.ts            # THE content — one source of truth
+├── lib/
+│   ├── cn.ts                 # class-name helper
+│   ├── assistant.ts          # local Ask-AI: intent matching over the résumé data
+│   ├── agentFiles.ts         # llms.txt, JSON Resume, JSON-LD, no-JS fallback
+│   ├── evidence.ts           # which projects and jobs name a skill
+│   ├── whatsapp.ts           # wa.me links from the phone number
+│   ├── clock.ts              # time in the owner's zone
+│   └── vcard.ts              # vCard 3.0 builder
+├── hooks/
+│   ├── useTheme.ts           # DOM-synced light/dark state
+│   ├── useReveal.ts          # IntersectionObserver scroll-reveal
+│   ├── useActiveSection.ts   # active nav highlighting
+│   ├── useScrollProgress.ts  # progress line + return-to-top ring
+│   ├── usePauseOffscreen.ts  # pauses animation when out of view
 │   ├── useClock.ts           # ticking clock
 │   └── useCopy.ts            # clipboard with "copied" feedback
 └── components/
@@ -134,7 +224,7 @@ bun run resume:pdf   # renders resume/resume.html -> public/…Resume.pdf (needs
 ```
 
 Beside it, `public/Karthikeyan-Subramanian-Resume-Full.pdf` is the two-page full edition
-(`profile.resumeFullFileName`, linked from the hero and llms.txt), built in the private
+(`profile.resumeFullFileName`, linked from About and llms.txt), built in the private
 `resume_prepare` repo from `resume-full.json`.
 
 Edit `resume/resume.html` and re-run the script to refresh the PDF. The file name

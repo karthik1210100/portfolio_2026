@@ -79,6 +79,29 @@ export interface ExperienceItem {
   readonly summary?: string;
   readonly achievements: readonly string[];
   readonly stack?: readonly string[];
+  /** Up to eight facets of the job, drawn as the rotating ring beside it. */
+  readonly workflow?: readonly WorkflowStep[];
+  /** Three short labels for the laptop illustration, when there is no ring. */
+  readonly illustration?: readonly [string, string, string];
+}
+
+export interface WorkflowStep {
+  readonly label: string;
+  /** One sentence shown when the step is hovered, focused or tapped. */
+  readonly note: string;
+  readonly icon: "feature" | "service" | "spec" | "test" | "security" | "notify" | "payments" | "ai";
+}
+
+/** The parts of a product, drawn as an explorable hub-and-spoke map. */
+export interface ProjectEcosystem {
+  readonly hub: string;
+  readonly nodes: readonly EcosystemNode[];
+}
+
+export interface EcosystemNode {
+  readonly label: string;
+  readonly note: string;
+  readonly icon: "posting" | "proposal" | "escrow" | "messaging" | "dispute";
 }
 
 export interface ProjectLink {
@@ -103,6 +126,10 @@ export interface ProjectItem {
   readonly install?: string;
   /** Short label shown under the name, e.g. "Marketplace · Rails + React". */
   readonly category?: string;
+  /** Interactive map for the flagship project's card. */
+  readonly ecosystem?: ProjectEcosystem;
+  /** Stages of a request, drawn as the card art when there is no screenshot. */
+  readonly flow?: readonly string[];
 }
 
 /** A tool or practice in the AI-augmented workflow. */

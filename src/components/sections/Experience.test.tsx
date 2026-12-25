@@ -1,27 +1,37 @@
 import { describe, expect, it } from "vitest";
-import { render } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { Experience } from "@/components/sections/Experience";
+import { wedgePath } from "@/components/experience/WorkflowRing";
 import { resume } from "@/data/resume";
 
-describe("<Experience /> timeline", () => {
-  it("states 3+ years in the section intro", () => {
-    const { container } = render(<Experience />);
-    expect(container.textContent).toContain("3+ years across two full-stack teams");
-    expect(container.textContent).not.toContain("~3");
+const steps = resume.experience[0]!.workflow!;
+
+describe("<Experience />", () => {
+  it("shows every job with its dates and every achievement", () => {
+    render(<Experience />);
+    for (const job of resume.experience) {
+      const article = screen.getByRole("article", { name: job.role });
+      expect(article).toHaveTextContent(`${job.start}–${job.end}`);
+      for (const achievement of job.achievements) expect(within(article).getByText(achievement)).toBeInTheDocument();
+    }
   });
 
-  // The reveal animation leaves `transform` on the element it animates, and a
-  // transformed element becomes the containing block for absolute children.
-  // A dot inside it is positioned from the entry's text edge instead of the
-  // timeline line, and lands on the first letter of the role.
-  it("keeps every timeline dot outside the animated reveal wrapper", () => {
+  it("shows a ring step's note while it has focus, and hides it on Escape", () => {
     const { container } = render(<Experience />);
-    const entries = container.querySelectorAll("ol > li");
-    expect(entries).toHaveLength(resume.experience.length);
-    entries.forEach((entry) => {
-      const dot = entry.querySelector(":scope > span[aria-hidden]");
-      expect(dot).not.toBeNull();
-      expect(dot!.closest(".reveal")).toBeNull();
-    });
+    const shown = () => container.querySelectorAll('.ring-note[data-shown="true"]');
+    expect(shown()).toHaveLength(0);
+    const button = screen.getByRole("button", { name: steps[3]!.label });
+    fireEvent.focus(button);
+    expect(shown()).toHaveLength(1);
+    expect(shown()[0]).toHaveTextContent(steps[3]!.note);
+    fireEvent.keyDown(button, { key: "Escape" });
+    expect(shown()).toHaveLength(0);
+  });
+
+  it("draws wedges that stay inside the ring's own square for any count", () => {
+    for (const count of [5, 6, 8]) {
+      const numbers = wedgePath(count).match(/-?\d+(\.\d+)?/g)!.map(Number);
+      expect(numbers.every((n) => n >= 0 && n <= 400)).toBe(true);
+    }
   });
 });

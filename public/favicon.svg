@@ -1,11 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="KS monogram">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6366f1" />
-      <stop offset="1" stop-color="#22d3ee" />
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#g)" />
-  <text x="32" y="43" font-family="Inter, Arial, sans-serif" font-size="30"
-        font-weight="700" fill="#ffffff" text-anchor="middle">KS</text>
+  <rect width="64" height="64" rx="18" fill="#f8f1e8" />
+  <text x="29" y="43" font-family="DM Sans, Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="-3" fill="#292035" text-anchor="middle">KS</text>
+  <circle cx="53" cy="40" r="4" fill="#914969" />
 </svg>

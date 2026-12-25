@@ -6,7 +6,7 @@ import { resume } from "@/data/resume";
 
 describe("<Contact />", () => {
   it("composes the visitor's note into a WhatsApp message, with no form backend", async () => {
-    render(<Contact />);
+    render(<Contact onAskAI={() => {}} />);
     await userEvent.type(screen.getByLabelText(/your name/i), "Asha");
     await userEvent.type(screen.getByLabelText(/message/i), "Hello there");
     const link = screen.getByRole("link", { name: /send on whatsapp/i });
@@ -17,7 +17,7 @@ describe("<Contact />", () => {
   });
 
   it("composes the same note into an email", async () => {
-    render(<Contact />);
+    render(<Contact onAskAI={() => {}} />);
     await userEvent.type(screen.getByLabelText(/message/i), "Role at Acme");
     const href = screen.getByRole("link", { name: /send by email/i }).getAttribute("href") ?? "";
     expect(href.startsWith(`mailto:${resume.profile.email}?`)).toBe(true);
@@ -25,7 +25,7 @@ describe("<Contact />", () => {
   });
 
   it("offers a vCard download", () => {
-    render(<Contact />);
+    render(<Contact onAskAI={() => {}} />);
     const link = screen.getByRole("link", { name: /save contact/i });
     expect(link.getAttribute("href")).toMatch(/^data:text\/vcard/);
     expect(link).toHaveAttribute("download", "Karthikeyan-Subramanian.vcf");

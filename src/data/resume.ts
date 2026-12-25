@@ -225,6 +225,16 @@ export const resume: Resume = {
         "Sidekiq",
         "Cashfree",
       ],
+      workflow: [
+        { label: "Feature ownership", icon: "feature", note: "React UI, Rails API, Postgres schema, background jobs, tests and deploy: I own a feature the whole way." },
+        { label: "Service design", icon: "service", note: "A standalone Bun + Hono service behind nginx that owns its schema and forwards caller auth to Rails." },
+        { label: "Spec-driven", icon: "spec", note: "Non-trivial work starts as an OpenSpec change: propose, review, then apply." },
+        { label: "Test-first", icon: "test", note: "The failing test comes first, across Bun test, Jest and RSpec, plus a structure-check gate." },
+        { label: "Security hardening", icon: "security", note: "Closed IDORs, moved to short-lived signed URLs, and scoped chat attachments to their participants." },
+        { label: "Notifications", icon: "notify", note: "Contract and milestone updates in-app and by email, with timers set per environment." },
+        { label: "Escrow payments", icon: "payments", note: "Order funding, escrow and KYC-verified payouts with Cashfree, behind conservative locks." },
+        { label: "AI-augmented", icon: "ai", note: "Coding agents, reusable skills and AI security scanners, held to the same review bar." },
+      ],
     },
     {
       role: "Web Developer / Developer Trainee",
@@ -241,6 +251,7 @@ export const resume: Resume = {
         "Used BugSnag for error monitoring and collaborated through Git, Bitbucket and team development workflows.",
       ],
       stack: ["Ruby on Rails", "React", "PostgreSQL", "Action Cable", "BugSnag"],
+      illustration: ["Real-time chat", "REST APIs", "Query tuning"],
     },
   ],
 
@@ -268,6 +279,16 @@ export const resume: Resume = {
         "Cashfree",
       ],
       links: [{ label: "dk.life", href: "https://dk.life/" }],
+      ecosystem: {
+        hub: "Dezinersknot",
+        nodes: [
+          { label: "Postings", icon: "posting", note: "Clients post design work; freelance designers find it." },
+          { label: "Proposals", icon: "proposal", note: "Designers send proposals and both sides negotiate the terms." },
+          { label: "Escrow", icon: "escrow", note: "Each contract is split into milestones, funded into escrow and paid out through Cashfree." },
+          { label: "Messaging", icon: "messaging", note: "Real-time chat over Action Cable, with attachments only the participants can open." },
+          { label: "Disputes", icon: "dispute", note: "Dispute workflows for when a milestone does not go to plan." },
+        ],
+      },
     },
     {
       name: "Influencer Platform Microservice",
@@ -275,6 +296,7 @@ export const resume: Resume = {
       description:
         "Separate Bun + Hono + TypeScript service with its own Postgres schema, reached through nginx, forwarding caller tokens to Rails for auth — built spec-first (OpenSpec) and test-first, with onboarding, portfolio and verification flows.",
       tech: ["Bun", "Hono", "TypeScript", "PostgreSQL", "nginx", "OpenSpec", "Bun test"],
+      flow: ["nginx", "Bun + Hono service", "Its own Postgres schema"],
     },
     {
       name: "Senior Living Management System",
@@ -282,6 +304,7 @@ export const resume: Resume = {
       description:
         "Contributed to a full-stack senior-living platform with real-time features, database query optimization, error monitoring and digital-signage functionality.",
       tech: ["Ruby on Rails", "React", "PostgreSQL", "WebSockets"],
+      flow: ["PostgreSQL", "Rails + WebSockets", "React UI and signage"],
       links: [
         { label: "continYoucare.com", href: "https://continyoucare.com" },
         { label: "intelligotek.com", href: "https://intelligotek.com" },

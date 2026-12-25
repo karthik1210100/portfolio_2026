@@ -32,4 +32,19 @@ describe("<About /> interactive profile", () => {
     expect(await navigator.clipboard.readText()).toBe(resume.profile.email);
     expect(screen.getByRole("button", { name: /copied/i })).toBeInTheDocument();
   });
+
+  it("shows every highlight as a fact", () => {
+    render(<About />);
+    for (const highlight of resume.profile.highlights) {
+      expect(screen.getByText(highlight.label)).toBeInTheDocument();
+      expect(screen.getByText(highlight.value)).toBeInTheDocument();
+    }
+  });
+
+  it("offers the full two-page résumé as a separate download", () => {
+    render(<About />);
+    const link = screen.getByRole("link", { name: /full résumé/i });
+    expect(link.getAttribute("href")?.endsWith(resume.profile.resumeFullFileName)).toBe(true);
+    expect(link).toHaveAttribute("download", resume.profile.resumeFullFileName);
+  });
 });

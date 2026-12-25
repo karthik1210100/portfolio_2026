@@ -25,6 +25,8 @@ function openExternal(href: string) {
 function goTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   history.replaceState(null, "", `#${id}`);
+  // replaceState is silent; the skills section listens for this to open its toolkit side.
+  window.dispatchEvent(new Event("hashchange"));
 }
 
 export function CommandPalette({ onAskAI }: { onAskAI: () => void }) {

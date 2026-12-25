@@ -1,77 +1,60 @@
+import { useEffect, useRef } from "react";
 import { resume } from "@/data/resume";
-import { Section } from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import type { ExperienceItem } from "@/types/resume";
 import { Reveal } from "@/components/ui/Reveal";
-import { Pill } from "@/components/ui/Pill";
+import { WorkflowRing } from "@/components/experience/WorkflowRing";
+import { LaptopArt } from "@/components/experience/LaptopArt";
+
+function JobArt({ job }: { job: ExperienceItem }) {
+  if (job.workflow) return <WorkflowRing steps={job.workflow} label={`What I do at ${job.organization}`} />;
+  if (job.illustration) return <LaptopArt labels={job.illustration} />;
+  return null;
+}
 
 export function Experience() {
-  const { experience } = resume;
+  const first = useRef<HTMLElement>(null);
+
+  // The first panel sticks while the next slides over it. A panel taller than
+  // the window has to scroll to its end first, so its height feeds the offset.
+  useEffect(() => {
+    const node = first.current;
+    if (!node || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => node.style.setProperty("--panel-height", `${node.offsetHeight}px`));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <Section id="experience" muted>
-      <SectionHeading
-        eyebrow="04 · Experience"
-        title="Where I've built"
-        description="3+ years across two full-stack teams, progressing from trainee to owning production features on a real-money marketplace."
-      />
-
-      <ol className="relative space-y-8 border-l border-slate-200 pl-6 dark:border-slate-800 sm:pl-8">
-        {experience.map((job, index) => (
-          <li key={`${job.organization}-${job.role}`}>
-            {/* Timeline node. It stays outside <Reveal>: the reveal animation
-                leaves a transform on the element it animates, which would make
-                that element the dot's containing block and pull the dot off the
-                line onto the role title. */}
-            <span
-              aria-hidden
-              className="absolute -left-[7px] mt-1.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-brand-500 dark:border-slate-950"
-            />
-            <Reveal delay={index * 100}>
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
-                  {job.role}
-                </h3>
-                <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
-                  {job.start} – {job.end}
-                </span>
-              </div>
-              <p className="font-medium text-brand-600 dark:text-brand-400">
-                {job.organization}
+    <section id="experience" className="experience" aria-labelledby="experience-title">
+      {resume.experience.map((job, i) => (
+        <article key={job.organization} ref={i === 0 ? first : undefined} className="job" aria-labelledby={`job-${i}`}>
+          <div className="wrap job-grid">
+            {i === 0 && (
+              <h2 id="experience-title" className="headline">
+                Experience<span>.</span>
+              </h2>
+            )}
+            <Reveal className="job-copy">
+              <p className="eyebrow">
+                {job.start}–{job.end}
               </p>
-              {job.summary && (
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                  {job.summary}
-                </p>
-              )}
-
-              <ul className="mt-4 space-y-2.5">
-                {job.achievements.map((achievement) => (
-                  <li
-                    key={achievement}
-                    className="flex gap-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300"
-                  >
-                    <span
-                      aria-hidden
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"
-                    />
-                    <span>{achievement}</span>
-                  </li>
+              <h3 id={`job-${i}`} className="title">
+                {job.role}
+              </h3>
+              <p className="company">{job.organization}</p>
+              {job.summary && <p className="summary">{job.summary}</p>}
+              <ul>
+                {job.achievements.map((a) => (
+                  <li key={a}>{a}</li>
                 ))}
               </ul>
-
-              {job.stack && (
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {job.stack.map((tech) => (
-                    <li key={tech}>
-                      <Pill variant="outline">{tech}</Pill>
-                    </li>
-                  ))}
-                </ul>
-              )}
             </Reveal>
-          </li>
-        ))}
-      </ol>
-    </Section>
+            <div className="job-art">
+              <JobArt job={job} />
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
   );
 }
